@@ -1,0 +1,18 @@
+(pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+(document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+(survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+(block-created ?block - block): true if the block ?block has been created
+(block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+(survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+(survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+(blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks
+(question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block
+(question-pending ?block - block): true if there are pending questions to be extracted from the block ?block
+(introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block
+(question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block
+(conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block
+(block-created ?b - survey_block): true if the block ?b has been created
+(block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc
+(survey_element ?q - survey_element): true if ?q is a survey element
+(survey-title-inserted ?block - survey_block): true if the survey title has been inserted into the block ?block
+(question_element ?q - question_element): true if ?q is a question element

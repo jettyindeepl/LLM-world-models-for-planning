@@ -91,13 +91,13 @@ def main():
     skip_actions = None
     prompt_version = 'model_blocksworld'
     include_additional_info = True
-    domain = 'tyreworld'  # 'household', 'logistics', 'tyreworld'
-    engine = 'gpt-4'  # 'gpt-4' or 'gpt-3.5-turbo'
+    domain = 'surveybuilder'  # 'household', 'logistics', 'tyreworld'
+    engine = 'gpt-4o'  # 'gpt-4' or 'gpt-3.5-turbo'
     end_when_error = False      # whether to end the experiment when having connection error
     unsupported_keywords = ['forall', 'when', 'exists', 'implies']
-    max_iterations = 3 if ('gpt-4' in engine and domain != 'household') else 2  # we only do 2 iteration in Household because there are too many actions, so the experiments are expensive to run
-    max_feedback = 8 if 'gpt-4' in engine else 3    # more feedback doesn't help with other models like gpt-3.5-turbo
-    shorten_messages = False if 'gpt-4' in engine else True
+    max_iterations = 2 if ('gpt-4o' in engine and domain != 'household') else 2  # we only do 2 iteration in Household because there are too many actions, so the experiments are expensive to run
+    max_feedback = 8 if 'gpt-4o' in engine else 3    # more feedback doesn't help with other models like gpt-3.5-turbo
+    shorten_messages = False if 'gpt-4o' in engine else True
 
     pddl_prompt_dir = f'prompts/common/'
     domain_data_dir = f'prompts/{domain}'
@@ -113,8 +113,8 @@ def main():
         obj_hierarchy_info = json.load(f)['hierarchy']
 
     # only GPT-4 is able to revise PDDL models with feedback message
-    syntax_validator = PDDL_Syntax_Validator(obj_hierarchy_info, unsupported_keywords=unsupported_keywords) if 'gpt-4' in engine else None
-    pddl_translator = PDDL_Translator(domain, engine='gpt-4')
+    syntax_validator = PDDL_Syntax_Validator(obj_hierarchy_info, unsupported_keywords=unsupported_keywords) if 'gpt-4o' in engine else None
+    pddl_translator = PDDL_Translator(domain, engine='gpt-4o')
 
     if actions is None:
         actions = list(action_desc.keys())

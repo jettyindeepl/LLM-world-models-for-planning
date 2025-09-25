@@ -1,0 +1,51 @@
+{
+    "Create a text survey form": {
+        "desc": "This action enables the agent to create a textual description of a survey form from the 'pre-registration' document. For example, the agent parses the pre-registration document using an llm and prompts it to provide a survey form.",
+        "extra_info": []
+    },
+
+    "Create a block": {
+        "desc": "This action enables the agent to create a block for adding questions/content to it. To perform this action, a text survey form should have been created and a content to fill in the block is available. Such as Title, Introduction, Question or Conclusion. For example, the agent should create a block first before adding a title.",
+        "extra_info": []
+    },
+
+    "Extract survey title": {
+        "desc": "This action enables the agent to extract survey title from the textual description of survey form. The pre-requisite to perform this action is to have a textual survey form available. For example, the agent prompts an llm to extract the survey tile from the textual description of a survey form.",
+        "extra_info": []
+    },
+
+    "Extract introduction": {
+        "desc": "This action enables the agent to extract introduction from the textual description of survey form. The pre-requisite to perform this action is to have a textual survey form available. For example, the agent prompts an llm to extract survey introduction from the textual description of a survey form.",
+        "extra_info": []
+    },
+
+    "Count required number of blocks": {
+        "desc": "This action enables the agent to count the number of required blocks. For example, the agent prompts an llm to count the no of questions in the textual description of survey form and add it with no of blocks required for title, introduction and conclusion.",
+        "extra_info": []
+    },
+
+    "Extract a question": {
+        "desc": "This action enables the agent to extract the next question from the survey form. When there is no more questions left, the action should indicate end of question. For example, the agent fetches the next questioin from the textual description of survey form.",
+        "extra_info": []
+    },
+
+    "Insert survey title": {
+        "desc": "This action enables the agent to insert a survey title into a block created for its purpose. When there is no more questions left, the action should indicate end of questionaire. The pre-requisite to perform this action are a block is created and a survey title is extracted. For example, the agent inserts a title after a surevey title is extracted and a block is created.",
+        "extra_info": []
+    },    
+
+    "Insert survey introduction": {
+        "desc": "This action enables the agent to insert a survey introduction into a block created for its purpose. The pre-requisite to perform this action are 1. Insert title action completed, 2. Extract introduction completed 3. a block is created for inserting the introduction. For example, the agent inserts a survey introduction as a next step after inserting a title, an introduction is extracted and a block is created." ,
+        "extra_info": []
+    },
+
+    "Insert a question": {
+        "desc": "This action enables the agent to insert a question and its answer options into the block created for its purpose. The pre-requisite for this action is that 1. Insert survey introduction action is finished and 2. A block is created newly For example, The agent inserts a question after the survey introduction is inserted, a block is created and a question is extracted.",
+        "extra_info": []
+    },
+
+    "Insert a conclusion": {
+        "desc": "This action enables the agent to insert a conclusion into a block created for its purpose. The pre-requisite for this action is that 1. Extract a question action returned end of questionaire and a block is created newly. For example, the agent inserts a conclusion after the end of questionaire and a blcok to insert a conclusion is created.",
+        "extra_info": []
+    }
+}

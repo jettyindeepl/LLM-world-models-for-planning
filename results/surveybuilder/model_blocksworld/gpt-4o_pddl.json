@@ -1,0 +1,174 @@
+{
+    "Create a text survey form": {
+        "parameters": [
+            "?doc - prereg: the pre-registration document to be parsed"
+        ],
+        "preconditions": "(and\n  (pre-registration-document ?doc)\n  (document-parsed ?doc)\n)",
+        "effects": "(and\n  (survey-form-created ?doc)\n  (survey-title-extracted ?doc)\n  (survey-introduction-extracted ?doc)\n  (blocks-counted ?doc ?num_blocks)\n)",
+        "action_desc": "This action enables the agent to create a textual description of a survey form from the 'pre-registration' document. For example, the agent parses the pre-registration document using an llm and prompts it to provide a survey form.",
+        "translated_preconditions": [
+            "the document ?doc is a pre-registration document",
+            "the pre-registration document ?doc has been parsed"
+        ],
+        "translated_effects": [
+            "a survey form has been created from the pre-registration document ?doc",
+            "the survey title has been extracted from the pre-registration document ?doc",
+            "the survey introduction has been extracted from the pre-registration document ?doc",
+            "the number of required blocks for the survey form has been counted and stored in ?num_blocks"
+        ]
+    },
+    "Create a block": {
+        "parameters": [
+            "?b - survey_block: the block to be created",
+            "?doc - prereg_doc: the pre-registration document from which the survey form is being created"
+        ],
+        "preconditions": "(and\n  (survey-form-created ?doc)\n  (document-parsed ?doc)\n  (blocks-counted ?doc ?num_blocks)\n)",
+        "effects": "(and\n  (block-created ?b)\n  (block-associated-with-survey ?b ?doc)\n)",
+        "action_desc": "This action enables the agent to create a block for adding questions/content to it. To perform this action, a text survey form should have been created and a content to fill in the block is available. Such as Title, Introduction, Question or Conclusion. For example, the agent should create a block first before adding a title.",
+        "translated_preconditions": [
+            "a survey form has been created from the pre-registration document ?doc",
+            "the pre-registration document ?doc has been parsed",
+            "the number of required blocks for the survey form has been counted and stored in ?num_blocks"
+        ],
+        "translated_effects": [
+            "the block ?b has been created",
+            "the block ?b is associated with the survey form created from the pre-registration document ?doc"
+        ]
+    },
+    "Extract survey title": {
+        "parameters": [
+            "?doc - preregistration: the pre-registration document from which the survey title is to be extracted"
+        ],
+        "preconditions": "(and\n  (pre-registration-document ?doc)\n  (document-parsed ?doc)\n)",
+        "effects": "(and\n  (survey-title-extracted ?doc)\n)",
+        "action_desc": "This action enables the agent to extract survey title from the textual description of survey form. The pre-requisite to perform this action is to have a textual survey form available. For example, the agent prompts an llm to extract the survey tile from the textual description of a survey form.",
+        "translated_preconditions": [
+            "the document ?doc is a pre-registration document",
+            "the pre-registration document ?doc has been parsed"
+        ],
+        "translated_effects": [
+            "the survey title has been extracted from the pre-registration document ?doc"
+        ]
+    },
+    "Extract introduction": {
+        "parameters": [
+            "?doc - preregistration: the pre-registration document from which the survey introduction will be extracted"
+        ],
+        "preconditions": "(and\n  (pre-registration-document ?doc)\n  (document-parsed ?doc)\n  (survey-form-created ?doc)\n)",
+        "effects": "(and\n  (survey-introduction-extracted ?doc)\n)",
+        "action_desc": "This action enables the agent to extract introduction from the textual description of survey form. The pre-requisite to perform this action is to have a textual survey form available. For example, the agent prompts an llm to extract survey introduction from the textual description of a survey form.",
+        "translated_preconditions": [
+            "the document ?doc is a pre-registration document",
+            "the pre-registration document ?doc has been parsed",
+            "a survey form has been created from the pre-registration document ?doc"
+        ],
+        "translated_effects": [
+            "the survey introduction has been extracted from the pre-registration document ?doc"
+        ]
+    },
+    "Count required number of blocks": {
+        "parameters": [
+            "?doc - prereg: the pre-registration document",
+            "?num_blocks - number: the number of required blocks"
+        ],
+        "preconditions": "(and\n  (document-parsed ?doc)\n  (survey-title-extracted ?doc)\n  (survey-introduction-extracted ?doc)\n)",
+        "effects": "(and\n  (blocks-counted ?doc ?num_blocks)\n)",
+        "action_desc": "This action enables the agent to count the number of required blocks. For example, the agent prompts an llm to count the no of questions in the textual description of survey form and add it with no of blocks required for title, introduction and conclusion.",
+        "translated_preconditions": [
+            "the pre-registration document ?doc has been parsed",
+            "the survey title has been extracted from the pre-registration document ?doc",
+            "the survey introduction has been extracted from the pre-registration document ?doc"
+        ],
+        "translated_effects": [
+            "the number of required blocks for the survey form ?doc has been counted and stored in ?num_blocks"
+        ]
+    },
+    "Extract a question": {
+        "parameters": [
+            "?q - survey_element: the question to be extracted",
+            "?b - block: the block from which the question is to be extracted"
+        ],
+        "preconditions": "(and\n  (question-pending ?b)\n)",
+        "effects": "(and\n  (not (question-pending ?b))\n  (question-extracted ?q ?b)\n)",
+        "action_desc": "This action enables the agent to extract the next question from the survey form. When there is no more questions left, the action should indicate end of question. For example, the agent fetches the next questioin from the textual description of survey form.",
+        "translated_preconditions": [
+            "there are pending questions to be extracted from the block ?b"
+        ],
+        "translated_effects": [
+            "there are no pending questions to be extracted from the block ?b",
+            "the question ?q has been extracted from the block ?b"
+        ]
+    },
+    "Insert survey title": {
+        "parameters": [
+            "?doc - preregistration_document: the pre-registration document from which the survey title is extracted",
+            "?block - survey_block: the block where the survey title will be inserted"
+        ],
+        "preconditions": "(and\n  (block-created ?block)\n  (survey-title-extracted ?doc)\n)",
+        "effects": "(and\n  (survey-title-inserted ?block)\n  (not (survey-title-extracted ?doc))\n)",
+        "action_desc": "This action enables the agent to insert a survey title into a block created for its purpose. When there is no more questions left, the action should indicate end of questionaire. The pre-requisite to perform this action are a block is created and a survey title is extracted. For example, the agent inserts a title after a surevey title is extracted and a block is created.",
+        "translated_preconditions": [
+            "the block ?block has been created",
+            "the survey title has been extracted from the pre-registration document ?doc"
+        ],
+        "translated_effects": [
+            "the survey title has been inserted into the block ?block",
+            "the survey title has not been extracted from the pre-registration document ?doc"
+        ]
+    },
+    "Insert survey introduction": {
+        "parameters": [
+            "?doc - prereg_doc: the pre-registration document",
+            "?block - block: the block where the introduction will be inserted"
+        ],
+        "preconditions": "(and\n  (survey-title-inserted ?block)\n  (survey-introduction-extracted ?doc)\n  (block-created ?block)\n  (block-associated-with-survey ?block ?doc)\n)",
+        "effects": "(and\n  (introduction-inserted ?block)\n)",
+        "action_desc": "This action enables the agent to insert a survey introduction into a block created for its purpose. The pre-requisite to perform this action are 1. Insert title action completed, 2. Extract introduction completed 3. a block is created for inserting the introduction. For example, the agent inserts a survey introduction as a next step after inserting a title, an introduction is extracted and a block is created.",
+        "translated_preconditions": [
+            "the survey title has been inserted into the block ?block",
+            "the survey introduction has been extracted from the pre-registration document ?doc",
+            "the block ?block has been created",
+            "the block ?block is associated with the survey form created from the pre-registration document ?doc"
+        ],
+        "translated_effects": [
+            "the survey introduction has been inserted into the block ?block"
+        ]
+    },
+    "Insert a question": {
+        "parameters": [
+            "?q - question_element: the question to be inserted",
+            "?block - survey_block: the block where the question will be inserted"
+        ],
+        "preconditions": "(and\n  (introduction-inserted ?block)\n  (block-created ?block)\n  (question-extracted ?q ?block)\n)",
+        "effects": "(and\n  (not (question-extracted ?q ?block))\n  (question-inserted ?q ?block)\n)",
+        "action_desc": "This action enables the agent to insert a question and its answer options into the block created for its purpose. The pre-requisite for this action is that 1. Insert survey introduction action is finished and 2. A block is created newly For example, The agent inserts a question after the survey introduction is inserted, a block is created and a question is extracted.",
+        "translated_preconditions": [
+            "the survey introduction has been inserted into the block ?block",
+            "the block ?block has been created",
+            "the question ?q has been extracted from the block ?block"
+        ],
+        "translated_effects": [
+            "the question ?q has not been extracted from the block ?block",
+            "the question ?q has been inserted into the block ?block"
+        ]
+    },
+    "Insert a conclusion": {
+        "parameters": [
+            "?block - block: the block where the conclusion will be inserted",
+            "?doc - prereg_doc: the pre-registration document from which the survey form is created"
+        ],
+        "preconditions": "(and\n  (survey-form-created ?doc)\n  (block-created ?block)\n  (block-associated-with-survey ?block ?doc)\n  (not (question-pending ?block))\n  (question-extracted end-of-questionnaire ?block)\n)",
+        "effects": "(and\n  (conclusion-inserted ?block)\n)",
+        "action_desc": "This action enables the agent to insert a conclusion into a block created for its purpose. The pre-requisite for this action is that 1. Extract a question action returned end of questionaire and a block is created newly. For example, the agent inserts a conclusion after the end of questionaire and a blcok to insert a conclusion is created.",
+        "translated_preconditions": [
+            "a survey form has been created from the pre-registration document ?doc",
+            "the block ?block has been created",
+            "the block ?block is associated with the survey form created from the pre-registration document ?doc",
+            "there are no pending questions to be extracted from the block ?block",
+            "the question \"end-of-questionnaire\" has been extracted from the block ?block"
+        ],
+        "translated_effects": [
+            "the conclusion has been inserted into the block ?block"
+        ]
+    }
+}

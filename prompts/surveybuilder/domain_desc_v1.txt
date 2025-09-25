@@ -1,0 +1,53 @@
+The AI agent here is an automated survey builder that builds a 'survey form' from the following 2 sections in the input.
+(a) Pre-registration document
+(b) Questionaire document
+
+The 'Questionaire document' section contains a replica of the survey form in a word style.
+This section contains the list of questions to be included in the survey form.
+Each question from this section should go into a block in the survey form.
+The agent should read the question and identify the type of question.
+Here are some of the common type of questions used in survey forms
+(a) Multiple choice Questions: Respondents choose one or more options from a list.
+(b) Rating Scale Questions: Rate an item on a scale (e.g. 1 to 5 or 1 to 10) indicating levels of agreement, satisfaction etc.
+(c) Yes/No Questions: Simple binary response options.
+(d) Open-Ended Questions: Allow respondents to answer in their own words.
+(e) Matrix Questions: Grid format where respondents rate multiple items using the same scale.
+(f) Checkbox Questions: Select muliple answers form a list.
+(g) Dropdown Questions: Choose an option from a dropdown menu.
+(h) Single-select Questions: Similar to multiple-choice but only one answer is allowed.
+(i) Net Promoter Score (NPS) Questions: Measure customer loyalty with a score from 0 to 10 on the likelihood of recommending a product/service.
+(j) Picture CHoice Questions: Select images instead of text options.
+(k) Slider Questions: Slide to a point on a continuum to indicate a response level.
+
+The first question in the form usually starts by addressing the survey respondent
+and a greeting from the surveyor. This is followed by an introduction to the survey.
+The introduction contains an information to the particpant on why the survey is conducted, followed by
+a question on whether the participant would like to proceed with the survey. If the participant's answer
+to the question is 'yes' then the agent should proceed with the survey by showing the subsequent questions.
+If the answer to the question is 'no', the agent should not proceed with the survey and should close the survey form.
+
+The next questions in this section contain the questions that are to be asked in the survey form.The agent should infer the type of
+questions and construct the block accordings. For example, if it is an yes/no question then the block should contian the question and
+an option to choose either yes or no option.
+
+THe last block in the message would normally be a thank you message to the respondent.
+
+The 'Pre-registration document' section contains the following
+1. Information about the combination of blocks and their logical connection are described.
+Example 1: An experimental design of 2 x 2 between-subjects indicates
+that we must create four blocks and fill them with information from the
+questionnaire document. One of the four blocks is supposed to be
+randomly assigned to each participant when they start their survey.
+Example 2: An experimental design of 2 (between) x 4 Choices (within)
+indicates that we must create two blocks with 4 choice options. Here, one
+of the two blocks with 4 choices is supposed to be randomly assigned to
+the participant.
+Example 3: The experimental design given in this document is a single-
+cell design between subjects. Each participant is randomly assigned to
+one of the two conditions. Here, two blocks are supposed to be created,
+and one of the two blocks is supposed to be randomly assigned to the
+participant. The blocks are supposed to be filled out based on the
+information provided in the questionnaire.
+
+2. If a psychological scale was mentioned, fetch the scale from the scale repository
+and insert it in the appropriate question.

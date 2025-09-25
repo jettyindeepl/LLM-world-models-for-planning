@@ -1,0 +1,164 @@
+{
+  "survey": {
+    "title": "Market Research Survey: Perception of Electric Vehicles Among Urban Millennials",
+    "introduction": "Thank you for participating in our survey! This study aims to understand how urban millennials perceive electric vehicles (EVs) and the factors that influence their potential purchase decisions. Your responses will remain confidential. The survey will take approximately 10-15 minutes to complete.",
+    "sections": [
+      {
+        "section_title": "Section 1: Demographics",
+        "questions": [
+          {
+            "id": 1,
+            "question": "Age",
+            "type": "single_choice",
+            "options": [
+              "25-29",
+              "30-34",
+              "35-39",
+              "40 and above"
+            ]
+          },
+          {
+            "id": 2,
+            "question": "Gender",
+            "type": "single_choice",
+            "options": [
+              "Male",
+              "Female",
+              "Prefer not to say"
+            ]
+          },
+          {
+            "id": 3,
+            "question": "Education Level",
+            "type": "single_choice",
+            "options": [
+              "High School or equivalent",
+              "Some College",
+              "Bachelor's Degree",
+              "Graduate or Professional Degree"
+            ]
+          },
+          {
+            "id": 4,
+            "question": "Income Level (annual before taxes)",
+            "type": "single_choice",
+            "options": [
+              "Less than $25,000",
+              "$25,000 - $49,999",
+              "$50,000 - $74,999",
+              "$75,000 - $99,999",
+              "$100,000 or more"
+            ]
+          }
+        ]
+      },
+      {
+        "section_title": "Section 2: Current Knowledge of Electric Vehicles",
+        "questions": [
+          {
+            "id": 5,
+            "question": "How familiar are you with electric vehicles (EVs)?",
+            "type": "single_choice",
+            "options": [
+              "Very familiar",
+              "Somewhat familiar",
+              "Not familiar"
+            ]
+          },
+          {
+            "id": 6,
+            "question": "Are you aware of the availability of charging stations in your area?",
+            "type": "single_choice",
+            "options": [
+              "Yes",
+              "No"
+            ]
+          },
+          {
+            "id": 7,
+            "question": "To what extent do you believe electric vehicles contribute to environmental sustainability?",
+            "type": "single_choice",
+            "options": [
+              "Very significantly",
+              "Somewhat",
+              "Not at all"
+            ]
+          }
+        ]
+      },
+      {
+        "section_title": "Section 3: Sentiment Toward Electric Vehicles",
+        "questions": [
+          {
+            "id": 8,
+            "question": "Please indicate your level of agreement with the following statements (1 = Strongly Disagree, 5 = Strongly Agree)",
+            "type": "likert_scale",
+            "statements": [
+              "I think electric vehicles are a viable alternative to gasoline-powered cars.",
+              "I have concerns about the cost of electric vehicles.",
+              "I would be interested in purchasing an electric vehicle in the next five years."
+            ],
+            "scale": {
+              "min": 1,
+              "max": 5,
+              "labels": {
+                "1": "Strongly Disagree",
+                "5": "Strongly Agree"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "section_title": "Section 4: Purchase Decision Factors",
+        "questions": [
+          {
+            "id": 9,
+            "question": "What factors would most influence your decision to purchase an electric vehicle? (Select all that apply)",
+            "type": "multiple_choice",
+            "options": [
+              "Price of the vehicle",
+              "Availability of charging stations",
+              "Environmental concerns",
+              "Government incentives or subsidies",
+              "Brand reputation",
+              "Other"
+            ],
+            "allow_other": true
+          },
+          {
+            "id": 10,
+            "question": "How much would you be willing to pay extra for an electric vehicle compared to a traditional gasoline vehicle?",
+            "type": "single_choice",
+            "options": [
+              "I would not pay extra",
+              "Up to $2,000",
+              "$2,001 - $5,000",
+              "$5,001 - $10,000",
+              "More than $10,000"
+            ]
+          },
+          {
+            "id": 11,
+            "question": "Please rate your concern for the following aspects when considering an electric vehicle (1 = Not Concerned, 5 = Very Concerned)",
+            "type": "likert_scale",
+            "statements": [
+              "Range anxiety (fear of running out of charge)",
+              "Accessibility to charging infrastructure",
+              "Resale value of electric vehicles"
+            ],
+            "scale": {
+              "min": 1,
+              "max": 5,
+              "labels": {
+                "1": "Not Concerned",
+                "5": "Very Concerned"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "conclusion": "Thank you for your time and insights! As a token of appreciation, you will receive a $10 gift card for completing this survey. If you have any questions about the survey or our research, please feel free to contact us."
+  }
+}

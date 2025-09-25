@@ -1,0 +1,471 @@
+{
+    "Create a text survey form": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block",
+        "action_desc": "This action enables the agent to create a textual description of a survey form from the 'pre-registration' document. For example, the agent parses the pre-registration document using an llm and prompts it to provide a survey form.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?doc - prereg: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?doc - document: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration_document: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration_document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?doc - prereg: the pre-registration document to be parsed\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-form-created ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": []
+    },
+    "Create a block": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block",
+        "action_desc": "This action enables the agent to create a block for adding questions/content to it. To perform this action, a text survey form should have been created and a content to fill in the block is available. Such as Title, Introduction, Question or Conclusion. For example, the agent should create a block first before adding a title.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?block - block: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `block` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?b - survey_block: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?b)\n    (block-associated-with-survey ?b ?doc)\n)\n```\n\nNew Predicates:\n1. (block-created ?b - survey_block): true if the block ?b has been created\n2. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?b - survey_block: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?b)\n    (block-associated-with-survey ?b ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_block` for the parameter ?b. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?b - block: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?b)\n    (block-associated-with-survey ?b ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `block` for the parameter ?b. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?b - survey_block: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?b)\n    (block-associated-with-survey ?b ?doc)\n)\n```\n\nNew Predicates:\n1. (block-created ?b - survey_block): true if the block ?b has been created\n2. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_block` for the parameter ?b. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?b - block_element: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?b)\n    (block-associated-with-survey ?b ?doc)\n)\n```\n\nNew Predicates:\n1. (block-created ?b - block_element): true if the block ?b has been created\n2. (block-associated-with-survey ?b - block_element ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `block_element` for the parameter ?b. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?b - survey_block: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?b)\n    (block-associated-with-survey ?b ?doc)\n)\n```\n\nNew Predicates:\n1. (block-created ?b - survey_block): true if the block ?b has been created\n2. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_block` for the parameter ?b. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?b - block: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?b)\n    (block-associated-with-survey ?b ?doc)\n)\n```\n\nNew Predicates:\n1. (block-created ?b - block): true if the block ?b has been created\n2. (block-associated-with-survey ?b - block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `block` for the parameter ?b. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?b - survey_block: the block to be created\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is being created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (document-parsed ?doc)\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nEffects:\n```\n(and\n    (block-created ?b)\n    (block-associated-with-survey ?b ?doc)\n)\n```\n\nNew Predicates:\n1. (block-created ?b - survey_block): true if the block ?b has been created\n2. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_block` for the parameter ?b. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": [
+            "(block-created ?b - survey_block): true if the block ?b has been created",
+            "(block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc"
+        ]
+    },
+    "Extract survey title": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block\n14. (block-created ?b - survey_block): true if the block ?b has been created\n15. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+        "action_desc": "This action enables the agent to extract survey title from the textual description of survey form. The pre-requisite to perform this action is to have a textual survey form available. For example, the agent prompts an llm to extract the survey tile from the textual description of a survey form.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?doc - document: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration_document: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration_document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?doc - prereg: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document from which the survey title is to be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": []
+    },
+    "Extract introduction": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block\n14. (block-created ?b - survey_block): true if the block ?b has been created\n15. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+        "action_desc": "This action enables the agent to extract introduction from the textual description of survey form. The pre-requisite to perform this action is to have a textual survey form available. For example, the agent prompts an llm to extract survey introduction from the textual description of a survey form.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?doc - document: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration_document: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration_document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?doc - prereg: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document from which the survey introduction will be extracted\n\nPreconditions:\n```\n(and\n    (pre-registration-document ?doc)\n    (document-parsed ?doc)\n    (survey-form-created ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-introduction-extracted ?doc)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": []
+    },
+    "Count required number of blocks": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block\n14. (block-created ?b - survey_block): true if the block ?b has been created\n15. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+        "action_desc": "This action enables the agent to count the number of required blocks. For example, the agent prompts an llm to count the no of questions in the textual description of survey form and add it with no of blocks required for title, introduction and conclusion.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?doc - prereg: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?doc - document: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration_document: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration_document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?doc - prereg: the pre-registration document\n2. ?num_blocks - number: the number of required blocks\n\nPreconditions:\n```\n(and\n    (document-parsed ?doc)\n    (survey-title-extracted ?doc)\n    (survey-introduction-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (blocks-counted ?doc ?num_blocks)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": []
+    },
+    "Extract a question": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block\n14. (block-created ?b - survey_block): true if the block ?b has been created\n15. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc",
+        "action_desc": "This action enables the agent to extract the next question from the survey form. When there is no more questions left, the action should indicate end of question. For example, the agent fetches the next questioin from the textual description of survey form.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?q - survey_question: the question to be extracted\n2. ?b - survey_block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?q - survey_element: the question to be extracted\n2. ?b - block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\n1. (survey_element ?q - survey_element): true if ?q is a survey element",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?q - question: the question to be extracted\n2. ?b - block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?q - survey_question: the question to be extracted\n2. ?b - block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\n1. (survey_question ?q - survey_question): true if ?q is a survey question",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?q - question: the question to be extracted\n2. ?b - block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\n1. (question ?q - question): true if ?q is a question",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?q - survey_item: the question to be extracted\n2. ?b - block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\n1. (survey_item ?q - survey_item): true if ?q is a survey item",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_item` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?q - survey_question: the question to be extracted\n2. ?b - block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\n1. (survey_question ?q - survey_question): true if ?q is a survey question",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?q - question_item: the question to be extracted\n2. ?b - block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\n1. (question_item ?q - question_item): true if ?q is a question item",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `question_item` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?q - survey_element: the question to be extracted\n2. ?b - block: the block from which the question is to be extracted\n\nPreconditions:\n```\n(and\n    (question-pending ?b)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-pending ?b))\n    (question-extracted ?q ?b)\n)\n```\n\nNew Predicates:\n1. (survey_element ?q - survey_element): true if ?q is a survey element",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_element` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": [
+            "(survey_element ?q - survey_element): true if ?q is a survey element"
+        ]
+    },
+    "Insert survey title": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block\n14. (block-created ?b - survey_block): true if the block ?b has been created\n15. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc\n16. (survey_element ?q - survey_element): true if ?q is a survey element",
+        "action_desc": "This action enables the agent to insert a survey title into a block created for its purpose. When there is no more questions left, the action should indicate end of questionaire. The pre-requisite to perform this action are a block is created and a survey title is extracted. For example, the agent inserts a title after a surevey title is extracted and a block is created.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey title is extracted\n2. ?block - block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - block): true if the survey title has been inserted into the block ?block",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?doc - preregistration_document: the pre-registration document from which the survey title is extracted\n2. ?block - survey_block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - survey_block): true if the survey title has been inserted into the block ?block",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document from which the survey title is extracted\n2. ?block - block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - block): true if the survey title has been inserted into the block ?block",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey title is extracted\n2. ?block - block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - block): true if the survey title has been inserted into the block ?block",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration_document: the pre-registration document from which the survey title is extracted\n2. ?block - block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - block): true if the survey title has been inserted into the block ?block",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration_document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?doc - prereg: the pre-registration document from which the survey title is extracted\n2. ?block - block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - block): true if the survey title has been inserted into the block ?block",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document from which the survey title is extracted\n2. ?block - block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - block): true if the survey title has been inserted into the block ?block",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document from which the survey title is extracted\n2. ?block - survey_block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - survey_block): true if the survey title has been inserted into the block ?block",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration_document: the pre-registration document from which the survey title is extracted\n2. ?block - survey_block: the block where the survey title will be inserted\n\nPreconditions:\n```\n(and\n    (block-created ?block)\n    (survey-title-extracted ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (survey-title-inserted ?block)\n    (not (survey-title-extracted ?doc))\n)\n```\n\nNew Predicates:\n1. (survey-title-inserted ?block - survey_block): true if the survey title has been inserted into the block ?block",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration_document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": [
+            "(survey-title-inserted ?block - survey_block): true if the survey title has been inserted into the block ?block"
+        ]
+    },
+    "Insert survey introduction": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block\n14. (block-created ?b - survey_block): true if the block ?b has been created\n15. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc\n16. (survey_element ?q - survey_element): true if ?q is a survey element\n17. (survey-title-inserted ?block - survey_block): true if the survey title has been inserted into the block ?block",
+        "action_desc": "This action enables the agent to insert a survey introduction into a block created for its purpose. The pre-requisite to perform this action are 1. Insert title action completed, 2. Extract introduction completed 3. a block is created for inserting the introduction. For example, the agent inserts a survey introduction as a next step after inserting a title, an introduction is extracted and a block is created.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document\n2. ?block - survey_block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document\n2. ?block - block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?doc - document: the pre-registration document\n2. ?block - survey_block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration_document: the pre-registration document\n2. ?block - survey_block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration_document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document\n2. ?block - survey_block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?doc - preregistration: the pre-registration document\n2. ?block - survey_block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `preregistration` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?doc - prereg: the pre-registration document\n2. ?block - survey_block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_document: the pre-registration document\n2. ?block - survey_block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_document` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?doc - prereg_doc: the pre-registration document\n2. ?block - block: the block where the introduction will be inserted\n\nPreconditions:\n```\n(and\n    (survey-title-inserted ?block)\n    (survey-introduction-extracted ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n)\n```\n\nEffects:\n```\n(and\n    (introduction-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `prereg_doc` for the parameter ?doc. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": []
+    },
+    "Insert a question": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block\n14. (block-created ?b - survey_block): true if the block ?b has been created\n15. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc\n16. (survey_element ?q - survey_element): true if ?q is a survey element\n17. (survey-title-inserted ?block - survey_block): true if the survey title has been inserted into the block ?block",
+        "action_desc": "This action enables the agent to insert a question and its answer options into the block created for its purpose. The pre-requisite for this action is that 1. Insert survey introduction action is finished and 2. A block is created newly For example, The agent inserts a question after the survey introduction is inserted, a block is created and a question is extracted.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?q - survey_question: the question to be inserted\n2. ?block - block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?q - question_element: the question to be inserted\n2. ?block - survey_block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\n1. (question_element ?q - question_element): true if ?q is a question element",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?q - question: the question to be inserted\n2. ?block - block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?q - survey_element: the question to be inserted\n2. ?block - block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_element` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?q - survey_question: the question to be inserted\n2. ?block - block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\n1. (survey_question ?q - survey_question): true if ?q is a survey question",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?q - question: the question to be inserted\n2. ?block - block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\n1. (question ?q - question): true if ?q is a question",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?q - survey_element: the question to be inserted\n2. ?block - survey_block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_element` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?q - survey_question: the question to be inserted\n2. ?block - survey_block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\n1. (survey_question ?q - survey_question): true if ?q is a survey question",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_question` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?q - question_element: the question to be inserted\n2. ?block - survey_block: the block where the question will be inserted\n\nPreconditions:\n```\n(and\n    (introduction-inserted ?block)\n    (block-created ?block)\n    (question-extracted ?q ?block)\n)\n```\n\nEffects:\n```\n(and\n    (not (question-extracted ?q ?block))\n    (question-inserted ?q ?block)\n)\n```\n\nNew Predicates:\n1. (question_element ?q - question_element): true if ?q is a question element",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `question_element` for the parameter ?q. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": [
+            "(question_element ?q - question_element): true if ?q is a question element"
+        ]
+    },
+    "Insert a conclusion": {
+        "predicate_prompt": "You can create and define new predicates, but you may also reuse the following predicates:\n1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document\n2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed\n3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc\n4. (block-created ?block - block): true if the block ?block has been created\n5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc\n6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc\n7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc\n8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks\n9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block\n10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block\n11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block\n12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block\n13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block\n14. (block-created ?b - survey_block): true if the block ?b has been created\n15. (block-associated-with-survey ?b - survey_block ?doc - prereg_doc): true if the block ?b is associated with the survey form created from the pre-registration document ?doc\n16. (survey_element ?q - survey_element): true if ?q is a survey element\n17. (survey-title-inserted ?block - survey_block): true if the survey title has been inserted into the block ?block\n18. (question_element ?q - question_element): true if ?q is a question element",
+        "action_desc": "This action enables the agent to insert a conclusion into a block created for its purpose. The pre-requisite for this action is that 1. Extract a question action returned end of questionaire and a block is created newly. For example, the agent inserts a conclusion after the end of questionaire and a blcok to insert a conclusion is created.",
+        "iter_1": {
+            "llm_output": "Parameters:\n1. ?block - block: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `block` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "llm_output": "Parameters:\n1. ?block - block: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+        "iter_2": {
+            "llm_output": "Parameters:\n1. ?block - survey_block: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_block` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_3": {
+            "llm_output": "Parameters:\n1. ?block - block: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `block` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_4": {
+            "llm_output": "Parameters:\n1. ?block - survey_block: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_block` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_5": {
+            "llm_output": "Parameters:\n1. ?block - survey_element: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_element` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_6": {
+            "llm_output": "Parameters:\n1. ?block - survey_block: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `survey_block` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_7": {
+            "llm_output": "Parameters:\n1. ?block - block_element: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `block_element` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "iter_8": {
+            "llm_output": "Parameters:\n1. ?block - block: the block where the conclusion will be inserted\n2. ?doc - prereg_doc: the pre-registration document from which the survey form is created\n\nPreconditions:\n```\n(and\n    (survey-form-created ?doc)\n    (block-created ?block)\n    (block-associated-with-survey ?block ?doc)\n    (not (question-pending ?block))\n    (question-extracted end-of-questionnaire ?block)\n)\n```\n\nEffects:\n```\n(and\n    (conclusion-inserted ?block)\n)\n```\n\nNew Predicates:\nNo newly defined predicate",
+            "error_type": "invalid_object_type",
+            "feedback_msg": "There is an invalid object type `block` for the parameter ?block. Please revise the PDDL model to fix this error.\n\nParameters:"
+        },
+        "new_predicates": []
+    }
+}

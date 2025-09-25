@@ -1,242 +1,220 @@
 {
     "Open a container": {
         "parameters": [
-            "?c - container: the container to open"
+            "?x - container: the container to open"
         ],
-        "preconditions": "(and\n  (container-closed ?c)\n)",
-        "effects": "(and\n  (not (container-closed ?c))\n  (container-open ?c)\n)",
+        "preconditions": "(and\n  (container-closed ?x)\n)",
+        "effects": "(and\n  (not (container-closed ?x))\n  (container-open ?x)\n)",
         "action_desc": "This action enables the robot to open a container. For example, the robot can open a boot.",
         "translated_preconditions": [
-            "the container ?c is closed"
+            "the container ?x is closed"
         ],
         "translated_effects": [
-            "the container ?c is not closed",
-            "the container ?c is open"
+            "the container ?x is not closed",
+            "the container ?x is open"
         ]
     },
     "Close a container": {
         "parameters": [
-            "?c - container: the container to close"
+            "?x - container: the container to close"
         ],
-        "preconditions": "(and\n  (container-open ?c)\n)",
-        "effects": "(and\n  (not (container-open ?c))\n  (container-closed ?c)\n)",
+        "preconditions": "(and\n  (container-open ?x)\n)",
+        "effects": "(and\n  (not (container-open ?x))\n  (container-closed ?x)\n)",
         "action_desc": "This action enables the robot to close a container. For example, the robot can close a boot.",
         "translated_preconditions": [
-            "the container ?c is open"
+            "the container ?x is open"
         ],
         "translated_effects": [
-            "the container ?c is not open",
-            "the container ?c is closed"
+            "the container ?x is not open",
+            "the container ?x is closed"
         ]
     },
     "Fetch an object from a container": {
         "parameters": [
-            "?x - small_object: the object to take from the container",
-            "?c - container: the container from which the object is to be taken"
+            "?x - small_object: the object to be fetched",
+            "?y - container: the container from which the object is to be fetched"
         ],
-        "preconditions": "(and\n  (container-open ?c)\n  (object-in-container ?x ?c)\n)",
-        "effects": "(and\n  (not (object-in-container ?x ?c))\n  (robot-holding ?x)\n)",
+        "preconditions": "(and\n  (object-in-container ?x ?y)\n  (container-open ?y)\n)",
+        "effects": "(and\n  (not (object-in-container ?x ?y))\n  (robot-holding ?x)\n)",
         "action_desc": "This action enables the robot to take an object from a container. For example, the robot can fetch jack from the boot or the robot can fetch wheel_1 from the boot.",
         "translated_preconditions": [
-            "the container ?c is open",
-            "the object ?x is inside the container ?c"
+            "the small object ?x is in the container ?y",
+            "the container ?y is open"
         ],
         "translated_effects": [
-            "the object ?x is not inside the container ?c",
-            "the robot is holding the object ?x"
+            "the small object ?x is not in the container ?y",
+            "the robot is holding the small object ?x"
         ]
     },
     "Put away an object into a container": {
         "parameters": [
             "?x - small_object: the object to put into the container",
-            "?c - container: the container to put the object into"
+            "?y - container: the container to put the object into"
         ],
-        "preconditions": "(and\n  (robot-holding ?x)\n  (container-open ?c)\n)",
-        "effects": "(and\n  (not (robot-holding ?x))\n  (object-in-container ?x ?c)\n)",
+        "preconditions": "(and\n  (robot-holding ?x)\n  (container-open ?y)\n)",
+        "effects": "(and\n  (not (robot-holding ?x))\n  (object-in-container ?x ?y)\n)",
         "action_desc": "This action enables the robot to put an object into a container. For example, the robot can put away jack into the boot or the robot can put away wheel_1 into the boot.",
         "translated_preconditions": [
-            "the robot is holding the object ?x",
-            "the container ?c is open"
+            "the robot is holding the small object ?x",
+            "the container ?y is open"
         ],
         "translated_effects": [
-            "the robot is not holding the object ?x",
-            "the object ?x is inside the container ?c"
+            "the robot is not holding the small object ?x",
+            "the small object ?x is in the container ?y"
         ]
     },
     "Loosen a nut in a hub": {
         "parameters": [
-            "?n - nut: the nut to be loosened",
-            "?h - hub: the hub where the nut is located",
-            "?w - tool: the wrench to be used for loosening the nut"
+            "?x - nut: the nut to be loosened",
+            "?y - hub: the hub where the nut is located",
+            "?w - tool: the tool to be used"
         ],
-        "preconditions": "(and\n  (nut-on-hub ?n ?h)\n  (hub-on-ground ?h)\n  (nut-tight ?n ?h)\n  (robot-holding ?w)\n  (is-wrench ?w)\n)",
-        "effects": "(and\n  (not (nut-tight ?n ?h))\n  (nut-loose ?n ?h)\n)",
+        "preconditions": "(and\n  (robot-holding ?w)\n  (nut-on-hub ?x ?y)\n  (hub-on-ground ?y)\n  (not (nut-loosened ?x ?y))\n)",
+        "effects": "(and\n  (nut-loosened ?x ?y)\n)",
         "action_desc": "This action enables the robot to loosen a nut in a hub. For example, the robot can loosen nut_1 in hub_1. To safely perform this action, the hub needs to be on the ground (i.e., not jacked-up). You may assume the nut remains on the hub after the robot loosens it.",
         "translated_preconditions": [
-            "the nut ?n is on the hub ?h",
-            "the hub ?h is on the ground (not jacked-up)",
-            "the nut ?n is tight on the hub ?h",
-            "the robot is holding the tool ?w",
-            "the tool ?w is a wrench"
+            "the robot is holding the small object ?w",
+            "the nut ?x is on the hub ?y",
+            "the hub ?y is on the ground",
+            "the nut ?x on the hub ?y is not loosened"
         ],
         "translated_effects": [
-            "the nut ?n is not tight on the hub ?h",
-            "the nut ?n is loose on the hub ?h"
+            "the nut ?x on the hub ?y is loosened"
         ]
     },
     "Tighten a nut in a hub": {
         "parameters": [
-            "?n - nut: the nut to be tightened",
-            "?h - hub: the hub where the nut is to be tightened",
-            "?w - tool: the wrench to be used for tightening the nut"
+            "?x - nut: the nut to be tightened",
+            "?y - hub: the hub where the nut is to be tightened"
         ],
-        "preconditions": "(and\n  (nut-loose ?n ?h)\n  (hub-on-ground ?h)\n  (robot-holding ?w)\n  (is-wrench ?w)\n)",
-        "effects": "(and\n  (not (nut-loose ?n ?h))\n  (nut-tight ?n ?h)\n)",
+        "preconditions": "(and\n  (robot-holding ?x)\n  (hub-on-ground ?y)\n  (nut-loosened ?x ?y)\n)",
+        "effects": "(and\n  (not (nut-loosened ?x ?y))\n  (nut-on-hub ?x ?y)\n)",
         "action_desc": "This action enables the robot to tighten a nut in a hub. For example, the robot can tighten nut_1 in hub_1. To safely perform this action, the hub needs to be on the ground (i.e., not jacked-up).",
         "translated_preconditions": [
-            "the nut ?n is loose on the hub ?h",
-            "the hub ?h is on the ground (not jacked-up)",
-            "the robot is holding the tool ?w",
-            "the tool ?w is a wrench"
+            "the robot is holding the small object ?x",
+            "the hub ?y is on the ground",
+            "the nut ?x on the hub ?y is loosened"
         ],
         "translated_effects": [
-            "the nut ?n is not loose on the hub ?h",
-            "the nut ?n is tight on the hub ?h"
+            "the nut ?x on the hub ?y is not loosened",
+            "the nut ?x is on the hub ?y"
         ]
     },
     "Jack up a hub": {
         "parameters": [
-            "?h - hub: the hub to jack up",
-            "?j - tool: the jack to use for jacking up the hub"
+            "?x - hub: the hub to be jacked up",
+            "?y - tool: the jack tool"
         ],
-        "preconditions": "(and\n  (hub-on-ground ?h)\n  (is-jack ?j)\n  (robot-holding ?j)\n)",
-        "effects": "(and\n  (not (hub-on-ground ?h))\n  (hub-jacked-up ?h)\n)",
+        "preconditions": "(and\n  (robot-holding ?y)\n  (hub-on-ground ?x)\n  (hub-unfastened ?x)\n)",
+        "effects": "(and\n  (not (hub-on-ground ?x))\n  (hub-jacked-up ?x)\n)",
         "action_desc": "This action enables the robot to jack up a hub. For example, the robot can jack up hub_1.",
         "translated_preconditions": [
-            "the hub ?h is on the ground",
-            "the tool ?j is a jack",
-            "the robot is holding the object ?j"
+            "the robot is holding the small object ?y",
+            "the hub ?x is on the ground",
+            "the hub ?x is unfastened"
         ],
         "translated_effects": [
-            "the hub ?h is not on the ground",
-            "the hub ?h is jacked up"
+            "the hub ?x is not on the ground",
+            "the hub ?x is jacked up"
         ]
     },
     "Jack down a hub": {
         "parameters": [
-            "?h - hub: the hub to jack down",
-            "?j - tool: the jack to use for jacking down the hub"
+            "?x - hub: the hub to jack down"
         ],
-        "preconditions": "(and\n  (hub-jacked-up ?h)\n  (robot-holding ?j)\n  (is-jack ?j)\n  (hub-unfastened ?h)\n)",
-        "effects": "(and\n  (not (hub-jacked-up ?h))\n  (hub-on-ground ?h)\n)",
+        "preconditions": "(and\n  (hub-jacked-up ?x)\n  (hub-unfastened ?x)\n)",
+        "effects": "(and\n  (not (hub-jacked-up ?x))\n  (hub-on-ground ?x)\n)",
         "action_desc": "This action enables the robot to jack down a hub. For example, the robot can jack down hub_1.",
         "translated_preconditions": [
-            "the hub ?h is jacked up (not on the ground)",
-            "the robot is holding the tool ?j",
-            "the tool ?j is a jack",
-            "the hub ?h is unfastened"
+            "the hub ?x is jacked up",
+            "the hub ?x is unfastened"
         ],
         "translated_effects": [
-            "the hub ?h is not jacked up",
-            "the hub ?h is on the ground"
+            "the hub ?x is not jacked up",
+            "the hub ?x is on the ground"
         ]
     },
     "Unfasten a hub": {
         "parameters": [
-            "?h - hub: the hub to unfasten",
-            "?n - nut: the nut on the hub",
-            "?w - tool: the wrench to use for unfastening the hub"
+            "?x - nut: the nut to be removed",
+            "?y - hub: the hub to be unfastened"
         ],
-        "preconditions": "(and\n  (nut-on-hub ?n ?h)\n  (nut-loose ?n ?h)\n  (hub-jacked-up ?h)\n  (is-wrench ?w)\n  (robot-holding ?w)\n)",
-        "effects": "(and\n  (not (nut-on-hub ?n ?h))\n  (robot-holding ?n)\n  (hub-unfastened ?h)\n)",
+        "preconditions": "(and\n  (robot-holding ?x)\n  (nut-on-hub ?x ?y)\n  (hub-jacked-up ?y)\n)",
+        "effects": "(and\n  (not (nut-on-hub ?x ?y))\n  (hub-unfastened ?y)\n)",
         "action_desc": "This action enables the robot to unfasten a hub. To achieve this, the robot needs to first remove the nut on the hub and then unfasten the hub. For example, the robot can unfasten hub_1 that has nut_1. To safely perform this action, the hub needs to be jacked up. At the end of this action, the hub should be unfastened, and nut should be detached from the hub and held by the robot.",
         "translated_preconditions": [
-            "the nut ?n is on the hub ?h",
-            "the nut ?n is loose on the hub ?h",
-            "the hub ?h is jacked up (not on the ground)",
-            "the tool ?w is a wrench",
-            "the robot is holding the tool ?w"
+            "the robot is holding the small object ?x",
+            "the nut ?x is on the hub ?y",
+            "the hub ?y is jacked up"
         ],
-        "translated_effects": [
-            "the nut ?n is not on the hub ?h",
-            "the robot is holding the object ?n",
-            "the hub ?h is unfastened"
-        ]
+        "translated_effects": []
     },
     "Fasten a hub": {
         "parameters": [
-            "?h - hub: the hub to fasten",
-            "?n - nut: the nut to put on the hub"
+            "?x - nut: the nut to put on the hub",
+            "?y - hub: the hub to be fastened"
         ],
-        "preconditions": "(and\n  (hub-jacked-up ?h)\n  (robot-holding ?n)\n  (nut-loose ?n ?h)\n)",
-        "effects": "(and\n  (not (robot-holding ?n))\n  (nut-on-hub ?n ?h)\n  (hub-unfastened ?h)\n)",
+        "preconditions": "(and\n  (robot-holding ?x)\n  (hub-jacked-up ?y)\n  (hub-unfastened ?y)\n  (not (nut-on-hub ?x ?y))\n)",
+        "effects": "(and\n  (not (robot-holding ?x))\n  (nut-on-hub ?x ?y)\n)",
         "action_desc": "This action enables the robot to fasten a hub. To achieve this, the robot needs to first put a nut on the hub and then fasten the hub. For example, the robot can fasten hub_1 that has nut_1. Note that although the robot needs to install a nut into the hub, but the robot is not required to tighten the nut in this action. To safely perform this action, the hub needs to be jacked up.",
-        "translated_preconditions": [
-            "the hub ?h is jacked up (not on the ground)",
-            "the robot is holding the object ?n",
-            "the nut ?n is loose on the hub ?h"
-        ],
+        "translated_preconditions": [],
         "translated_effects": [
-            "the robot is not holding the object ?n",
-            "the nut ?n is on the hub ?h",
-            "the hub ?h is unfastened"
+            "the robot is not holding the small object ?x",
+            "the nut ?x is on the hub ?y"
         ]
     },
     "Remove wheel from hub": {
         "parameters": [
-            "?w - wheel: the wheel to remove",
-            "?h - hub: the hub from which the wheel is to be removed"
+            "?x - wheel: the wheel to be removed",
+            "?y - hub: the hub from which the wheel is to be removed"
         ],
-        "preconditions": "(and\n  (wheel-on-hub ?w ?h)\n  (hub-jacked-up ?h)\n  (hub-unfastened ?h)\n)",
-        "effects": "(and\n  (not (wheel-on-hub ?w ?h))\n  (robot-holding ?w)\n)",
+        "preconditions": "(and\n  (hub-jacked-up ?y)\n  (hub-unfastened ?y)\n  (wheel-on-hub ?x ?y)\n)",
+        "effects": "(and\n  (not (wheel-on-hub ?x ?y))\n  (robot-holding ?x)\n)",
         "action_desc": "This action enables the robot to remove a wheel from a hub. For example, the robot can remove wheel_1 from hub_1. Note that the hub needs to be unfastened in order to remove the wheel. To safely perform this action, the hub needs to be jacked up.",
         "translated_preconditions": [
-            "the wheel ?w is on the hub ?h",
-            "the hub ?h is jacked up (not on the ground)",
-            "the hub ?h is unfastened"
+            "the hub ?y is jacked up",
+            "the hub ?y is unfastened",
+            "the wheel ?x is on the hub ?y"
         ],
         "translated_effects": [
-            "the wheel ?w is not on the hub ?h",
-            "the robot is holding the object ?w"
+            "the wheel ?x is not on the hub ?y",
+            "the robot is holding the small object ?x"
         ]
     },
     "Put wheel on hub": {
         "parameters": [
-            "?w - wheel: the wheel to put on the hub",
-            "?h - hub: the hub to put the wheel on"
+            "?x - wheel: the wheel to put on the hub",
+            "?y - hub: the hub to put the wheel on"
         ],
-        "preconditions": "(and\n  (robot-holding ?w)\n  (is-wheel ?w)\n  (hub-unfastened ?h)\n  (hub-jacked-up ?h)\n)",
-        "effects": "(and\n  (not (robot-holding ?w))\n  (wheel-on-hub ?w ?h)\n)",
+        "preconditions": "(and\n  (robot-holding ?x)\n  (hub-unfastened ?y)\n  (hub-jacked-up ?y)\n  (wheel-intact ?x)\n  (wheel-inflated ?x)\n)",
+        "effects": "(and\n  (not (robot-holding ?x))\n  (wheel-on-hub ?x ?y)\n)",
         "action_desc": "This action enables the robot to put a wheel on an unfastened hub. For example, the robot can put wheel_1 on hub_1. Note that the hub needs to be unfastened in order to put on the wheel. To safely perform this action, the hub needs to be jacked up.",
         "translated_preconditions": [
-            "the robot is holding the object ?w",
-            "the object ?w is a wheel",
-            "the hub ?h is unfastened",
-            "the hub ?h is jacked up (not on the ground)"
+            "the robot is holding the small object ?x",
+            "the hub ?y is unfastened",
+            "the hub ?y is jacked up",
+            "the wheel ?x is intact",
+            "the wheel ?x is inflated"
         ],
         "translated_effects": [
-            "the robot is not holding the object ?w",
-            "the wheel ?w is on the hub ?h"
+            "the robot is not holding the small object ?x",
+            "the wheel ?x is on the hub ?y"
         ]
     },
     "Inflate wheel": {
         "parameters": [
-            "?w - wheel: the wheel to inflate",
-            "?p - tool: the pump to use for inflating the wheel"
+            "?x - wheel: the wheel to inflate"
         ],
-        "preconditions": "(and\n  (is-wheel ?w)\n  (wheel-intact ?w)\n  (wheel-deflated ?w)\n  (is-pump ?p)\n  (robot-holding ?p)\n)",
-        "effects": "(and\n  (not (wheel-deflated ?w))\n  (wheel-inflated ?w)\n)",
+        "preconditions": "(and\n  (robot-holding ?x)\n  (wheel-intact ?x)\n  (not (wheel-inflated ?x))\n)",
+        "effects": "(and\n  (wheel-inflated ?x)\n)",
         "action_desc": "This action enables the robot to inflate a wheel. For example, the robot can inflate wheel_1. You also need to make sure the wheel is intact.",
         "translated_preconditions": [
-            "the object ?w is a wheel",
-            "the wheel ?w is intact",
-            "the wheel ?w is deflated",
-            "the tool ?p is a pump",
-            "the robot is holding the object ?p"
+            "the robot is holding the small object ?x",
+            "the wheel ?x is intact",
+            "the wheel ?x is not inflated"
         ],
         "translated_effects": [
-            "the wheel ?w is not deflated",
-            "the wheel ?w is inflated"
+            "the wheel ?x is inflated"
         ]
     }
 }

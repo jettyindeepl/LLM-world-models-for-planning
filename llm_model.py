@@ -56,7 +56,7 @@ class GPT_Chat:
                     top_p=self.top_p,
                     frequency_penalty=self.freq_penalty,
                     presence_penalty=self.presence_penalty,
-                    stop=self.stop
+                    stop=self.stop,
                 )
                 llm_output = response.choices[0].message.content
                 conn_success = True

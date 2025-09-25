@@ -1,0 +1,553 @@
+
+
+####################
+Action: Create a text survey form
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+No predicate has been defined yet
+--------------------
+--------------------
+1. ?x - information: the pre-registration information to parse and create a survey form from
+
+Preconditions:
+```
+(and
+    (has-title ?x)
+    (has-research-questions ?x)
+    (has-study-design ?x)
+    (has-variables-and-measures ?x)
+    (has-statistical-analysis-plan ?x)
+    (has-data-management-and-handling ?x)
+    (has-ethical-considerations ?x)
+    (has-expected-outcomes ?x)
+)
+```
+
+Effects:
+```
+(and
+    (not (has-title ?x))
+    (not (has-research-questions ?x))
+    (not (has-study-design ?x))
+    (not (has-variables-and-measures ?x))
+    (not (has-statistical-analysis-plan ?x))
+    (not (has-data-management-and-handling ?x))
+    (not (has-ethical-considerations ?x))
+    (not (has-expected-outcomes ?x))
+    (has-survey-form ?x)
+)
+```
+
+New Predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+
+
+####################
+Action: Create a block
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+--------------------
+--------------------
+1. ?x - survey: the survey to which the block is to be added
+2. ?y - block: the block to be added to the survey
+
+Preconditions:
+```
+(and
+    (survey-exists ?x)
+    (block-exists ?y)
+)
+```
+
+Effects:
+```
+(and
+    (block-added-to-survey ?y ?x)
+)
+```
+
+New Predicates:
+1. (survey-exists ?x - survey): true if the survey ?x exists
+2. (block-exists ?y - block): true if the block ?y exists
+3. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+
+
+####################
+Action: Extract survey title
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+--------------------
+--------------------
+1. ?x - preregistration-document: the pre-registration document from which the survey form is to be built
+2. ?y - survey: the survey form that is being built
+
+Preconditions:
+```
+(and
+    (has-survey-form ?x)
+    (survey-exists ?y)
+)
+```
+
+Effects:
+```
+(and
+    (has-title ?x)
+    (block-exists ?z)
+    (block-added-to-survey ?z ?y)
+)
+```
+
+New Predicates:
+1. (block-exists ?z - block): true if the block ?z exists
+2. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+
+
+####################
+Action: Extract introduction
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+13. (block-exists ?z - block): true if the block ?z exists
+14. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+--------------------
+--------------------
+1. ?x - prereg: the pre-registration document
+2. ?y - survey: the survey form to be built
+3. ?z - block: the block to be added to the survey form
+
+Preconditions:
+```
+(and
+    (has-title ?x)
+    (has-research-questions ?x)
+    (has-study-design ?x)
+    (has-variables-and-measures ?x)
+    (has-statistical-analysis-plan ?x)
+    (has-data-management-and-handling ?x)
+    (has-ethical-considerations ?x)
+    (has-expected-outcomes ?x)
+    (has-survey-form ?x)
+    (survey-exists ?y)
+    (block-exists ?z)
+    (not (block-added-to-survey ?z ?y))
+)
+```
+
+Effects:
+```
+(and
+    (block-added-to-survey ?z ?y)
+)
+```
+
+New Predicates:
+No newly defined predicate
+
+
+####################
+Action: Count required number of blocks
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+13. (block-exists ?z - block): true if the block ?z exists
+14. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+--------------------
+--------------------
+1. ?x - preregistration: the pre-registration document
+2. ?y - survey: the survey form to be built
+3. ?z - block: the block to be added to the survey form
+
+Preconditions:
+```
+(and
+    (has-title ?x)
+    (has-research-questions ?x)
+    (has-study-design ?x)
+    (has-variables-and-measures ?x)
+    (has-statistical-analysis-plan ?x)
+    (has-data-management-and-handling ?x)
+    (has-ethical-considerations ?x)
+    (has-expected-outcomes ?x)
+    (survey-exists ?y)
+)
+```
+
+Effects:
+```
+(and
+    (block-exists ?z)
+    (block-added-to-survey ?z ?y)
+    (has-survey-form ?x)
+)
+```
+
+New Predicates:
+1. (has-survey-form ?x - preregistration): true if the pre-registration document ?x has been converted into a survey form
+2. (block-exists ?z - block): true if the block ?z exists
+3. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+
+
+####################
+Action: Extract a question
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+13. (block-exists ?z - block): true if the block ?z exists
+14. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+15. (has-survey-form ?x - preregistration): true if the pre-registration document ?x has been converted into a survey form
+16. (block-exists ?z - block): true if the block ?z exists
+17. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+--------------------
+--------------------
+1. ?x - preregistration: the pre-registration document from which to extract the question
+2. ?y - block: the block from which to extract the question
+
+Preconditions:
+```
+(and
+    (has-survey-form ?x)
+    (block-exists ?y)
+    (block-added-to-survey ?y ?x)
+)
+```
+
+Effects:
+```
+(and
+    (not (block-exists ?y))
+    (question-extracted ?y ?x)
+)
+```
+
+New Predicates:
+1. (question-extracted ?y - block ?x - preregistration): true if the question from block ?y has been extracted from the survey form of pre-registration document ?x
+
+
+####################
+Action: Insert survey title
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+13. (block-exists ?z - block): true if the block ?z exists
+14. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+15. (has-survey-form ?x - preregistration): true if the pre-registration document ?x has been converted into a survey form
+16. (block-exists ?z - block): true if the block ?z exists
+17. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+18. (question-extracted ?y - block ?x - preregistration): true if the question from block ?y has been extracted from the survey form of pre-registration document ?x
+--------------------
+--------------------
+1. ?x - preregistration_info: the pre-registration information from which the survey title is extracted
+2. ?y - block: the block in which the survey title is inserted
+3. ?z - survey: the survey form being built
+
+Preconditions:
+```
+(and
+    (has-title ?x)
+    (block-exists ?y)
+    (survey-exists ?z)
+)
+```
+
+Effects:
+```
+(and
+    (not (has-title ?x))
+    (block-added-to-survey ?y ?z)
+)
+```
+
+New Predicates:
+1. (has-title ?x - preregistration_info): true if the pre-registration information ?x has a title
+2. (block-exists ?y - block): true if the block ?y exists
+3. (survey-exists ?z - survey): true if the survey ?z exists
+4. (block-added-to-survey ?y - block ?z - survey): true if the block ?y has been added to the survey ?z
+
+
+####################
+Action: Insert survey introduction
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+13. (block-exists ?z - block): true if the block ?z exists
+14. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+15. (has-survey-form ?x - preregistration): true if the pre-registration document ?x has been converted into a survey form
+16. (block-exists ?z - block): true if the block ?z exists
+17. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+18. (question-extracted ?y - block ?x - preregistration): true if the question from block ?y has been extracted from the survey form of pre-registration document ?x
+19. (has-title ?x - preregistration_info): true if the pre-registration information ?x has a title
+20. (block-exists ?y - block): true if the block ?y exists
+21. (survey-exists ?z - survey): true if the survey ?z exists
+22. (block-added-to-survey ?y - block ?z - survey): true if the block ?y has been added to the survey ?z
+--------------------
+--------------------
+1. ?x - prereg: the pre-registration from which the introduction is extracted
+2. ?y - block: the block in which the introduction is to be inserted
+3. ?z - survey: the survey to which the block belongs
+
+Preconditions:
+```
+(and
+    (has-title ?x)
+    (block-exists ?y)
+    (survey-exists ?z)
+    (block-added-to-survey ?y ?z)
+)
+```
+
+Effects:
+```
+(and
+    (not (block-empty ?y))
+    (block-has-introduction ?y)
+)
+```
+
+New Predicates:
+1. (block-empty ?y - block): true if the block ?y is empty
+2. (block-has-introduction ?y - block): true if the block ?y has an introduction
+
+
+####################
+Action: Insert a question
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+13. (block-exists ?z - block): true if the block ?z exists
+14. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+15. (has-survey-form ?x - preregistration): true if the pre-registration document ?x has been converted into a survey form
+16. (block-exists ?z - block): true if the block ?z exists
+17. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+18. (question-extracted ?y - block ?x - preregistration): true if the question from block ?y has been extracted from the survey form of pre-registration document ?x
+19. (has-title ?x - preregistration_info): true if the pre-registration information ?x has a title
+20. (block-exists ?y - block): true if the block ?y exists
+21. (survey-exists ?z - survey): true if the survey ?z exists
+22. (block-added-to-survey ?y - block ?z - survey): true if the block ?y has been added to the survey ?z
+23. (block-empty ?y - block): true if the block ?y is empty
+24. (block-has-introduction ?y - block): true if the block ?y has an introduction
+--------------------
+--------------------
+1. ?x - document: the pre-registration document converted into a survey form
+2. ?y - block: the block to insert the question into
+3. ?z - question: the question to be inserted
+
+Preconditions:
+```
+(and
+    (has-survey-form ?x)
+    (block-exists ?y)
+    (block-added-to-survey ?y ?x)
+    (block-empty ?y)
+    (block-has-introduction ?y)
+    (question-extracted ?z ?x)
+)
+```
+
+Effects:
+```
+(and
+    (not (block-empty ?y))
+    (question-inserted ?z ?y)
+)
+```
+
+New Predicates:
+1. (question-extracted ?z - question ?x - document): true if the question ?z has been extracted from the survey form ?x
+2. (question-inserted ?z - question ?y - block): true if the question ?z has been inserted into the block ?y
+3. (block-empty ?y - block): true if the block ?y is empty
+
+
+####################
+Action: Insert a conclusion
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+13. (block-exists ?z - block): true if the block ?z exists
+14. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+15. (has-survey-form ?x - preregistration): true if the pre-registration document ?x has been converted into a survey form
+16. (block-exists ?z - block): true if the block ?z exists
+17. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+18. (question-extracted ?y - block ?x - preregistration): true if the question from block ?y has been extracted from the survey form of pre-registration document ?x
+19. (has-title ?x - preregistration_info): true if the pre-registration information ?x has a title
+20. (block-exists ?y - block): true if the block ?y exists
+21. (survey-exists ?z - survey): true if the survey ?z exists
+22. (block-added-to-survey ?y - block ?z - survey): true if the block ?y has been added to the survey ?z
+23. (block-empty ?y - block): true if the block ?y is empty
+24. (block-has-introduction ?y - block): true if the block ?y has an introduction
+25. (question-extracted ?z - question ?x - document): true if the question ?z has been extracted from the survey form ?x
+26. (question-inserted ?z - question ?y - block): true if the question ?z has been inserted into the block ?y
+27. (block-empty ?y - block): true if the block ?y is empty
+--------------------
+--------------------
+1. ?x - survey_form: the survey form derived from the pre-registration document
+2. ?y - block: the block to insert the conclusion into
+3. ?z - conclusion: the conclusion to be inserted
+
+Preconditions:
+```
+(and
+    (has-survey-form ?x)
+    (block-exists ?y)
+    (block-empty ?y)
+)
+```
+
+Effects:
+```
+(and
+    (not (block-empty ?y))
+    (conclusion-inserted ?z ?y)
+)
+```
+
+New Predicates:
+1. (conclusion-inserted ?z - conclusion ?y - block): true if the conclusion ?z has been inserted into the block ?y
+
+--------------------
+Extracted predicates:
+
+1. (has-title ?x - information): true if the information ?x has a title
+2. (has-research-questions ?x - information): true if the information ?x has research questions
+3. (has-study-design ?x - information): true if the information ?x has a study design
+4. (has-variables-and-measures ?x - information): true if the information ?x has variables and measures
+5. (has-statistical-analysis-plan ?x - information): true if the information ?x has a statistical analysis plan
+6. (has-data-management-and-handling ?x - information): true if the information ?x has a data management and handling plan
+7. (has-ethical-considerations ?x - information): true if the information ?x has ethical considerations
+8. (has-expected-outcomes ?x - information): true if the information ?x has expected outcomes
+9. (has-survey-form ?x - information): true if the information ?x has been converted into a survey form
+10. (survey-exists ?x - survey): true if the survey ?x exists
+11. (block-exists ?y - block): true if the block ?y exists
+12. (block-added-to-survey ?y - block ?x - survey): true if the block ?y has been added to the survey ?x
+13. (block-exists ?z - block): true if the block ?z exists
+14. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+15. (has-survey-form ?x - preregistration): true if the pre-registration document ?x has been converted into a survey form
+16. (block-exists ?z - block): true if the block ?z exists
+17. (block-added-to-survey ?z - block ?y - survey): true if the block ?z has been added to the survey ?y
+18. (question-extracted ?y - block ?x - preregistration): true if the question from block ?y has been extracted from the survey form of pre-registration document ?x
+19. (has-title ?x - preregistration_info): true if the pre-registration information ?x has a title
+20. (block-exists ?y - block): true if the block ?y exists
+21. (survey-exists ?z - survey): true if the survey ?z exists
+22. (block-added-to-survey ?y - block ?z - survey): true if the block ?y has been added to the survey ?z
+23. (block-empty ?y - block): true if the block ?y is empty
+24. (block-has-introduction ?y - block): true if the block ?y has an introduction
+25. (question-extracted ?z - question ?x - document): true if the question ?z has been extracted from the survey form ?x
+26. (question-inserted ?z - question ?y - block): true if the question ?z has been inserted into the block ?y
+27. (block-empty ?y - block): true if the block ?y is empty
+28. (conclusion-inserted ?z - conclusion ?y - block): true if the conclusion ?z has been inserted into the block ?y

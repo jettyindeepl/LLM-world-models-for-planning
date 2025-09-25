@@ -8,26 +8,26 @@ You can create and define new predicates, but you may also reuse the following p
 No predicate has been defined yet
 --------------------
 --------------------
-1. ?c - container: the container to open
+1. ?x - container: the container to be opened
 
 Preconditions:
 ```
 (and
-    (container-closed ?c)
+    (container-closed ?x)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (container-closed ?c))
-    (container-open ?c)
+    (not (container-closed ?x))
+    (container-open ?x)
 )
 ```
 
 New Predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
 
 
 ####################
@@ -35,24 +35,24 @@ Action: Close a container
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
 --------------------
 --------------------
-1. ?c - container: the container to close
+1. ?x - container: the container to close
 
 Preconditions:
 ```
 (and
-    (container-open ?c)
+    (container-open ?x)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (container-open ?c))
-    (container-closed ?c)
+    (not (container-open ?x))
+    (container-closed ?x)
 )
 ```
 
@@ -65,32 +65,32 @@ Action: Fetch an object from a container
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
 --------------------
 --------------------
-1. ?x - small_object: the object to take from the container
-2. ?c - container: the container from which the object is taken
+1. ?x - small_object: the object to be fetched
+2. ?y - container: the container from which the object is to be fetched
 
 Preconditions:
 ```
 (and
-    (container-open ?c)
-    (object-in-container ?x ?c)
+    (container-open ?y)
+    (object-in-container ?x ?y)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (object-in-container ?x ?c))
+    (not (object-in-container ?x ?y))
     (robot-holding ?x)
 )
 ```
 
 New Predicates:
-1. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-2. (robot-holding ?x - small_object): true if the robot is holding the object ?x
+1. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+2. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
 
 
 ####################
@@ -98,20 +98,20 @@ Action: Put away an object into a container
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
 --------------------
 --------------------
 1. ?x - small_object: the object to put into the container
-2. ?c - container: the container to put the object into
+2. ?y - container: the container to put the object into
 
 Preconditions:
 ```
 (and
     (robot-holding ?x)
-    (container-open ?c)
+    (container-open ?y)
 )
 ```
 
@@ -119,7 +119,7 @@ Effects:
 ```
 (and
     (not (robot-holding ?x))
-    (object-in-container ?x ?c)
+    (object-in-container ?x ?y)
 )
 ```
 
@@ -132,40 +132,36 @@ Action: Loosen a nut in a hub
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
 --------------------
 --------------------
-1. ?n - nut: the nut to be loosened
-2. ?h - hub: the hub where the nut is located
-3. ?w - tool: the wrench to be used for loosening the nut
+1. ?x - nut: the nut to be loosened
+2. ?y - hub: the hub where the nut is located
+3. ?z - tool: the tool (wrench) to be used to loosen the nut
 
 Preconditions:
 ```
 (and
-    (robot-holding ?w)
-    (nut-on-hub ?n ?h)
-    (hub-on-ground ?h)
-    (is-wrench ?w)
+    (robot-holding ?z)
+    (nut-on-hub ?x ?y)
+    (hub-on-ground ?y)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (nut-tight ?n ?h))
-    (nut-loose ?n ?h)
+    (nut-loosened ?x ?y)
 )
 ```
 
 New Predicates:
-1. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-2. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-3. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-4. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-5. (is-wrench ?w - tool): true if the tool ?w is a wrench
+1. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+2. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+3. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
 
 
 ####################
@@ -173,37 +169,32 @@ Action: Tighten a nut in a hub
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
 --------------------
 --------------------
-1. ?n - nut: the nut to tighten
-2. ?h - hub: the hub where the nut is located
-3. ?w - tool: the wrench to use for tightening the nut
+1. ?x - nut: the nut to be tightened
+2. ?y - hub: the hub where the nut is to be tightened
 
 Preconditions:
 ```
 (and
-    (nut-on-hub ?n ?h)
-    (hub-on-ground ?h)
-    (nut-loose ?n ?h)
-    (robot-holding ?w)
-    (is-wrench ?w)
+    (robot-holding ?x)
+    (hub-on-ground ?y)
+    (nut-loosened ?x ?y)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (nut-loose ?n ?h))
-    (nut-tight ?n ?h)
+    (not (nut-loosened ?x ?y))
+    (nut-on-hub ?x ?y)
 )
 ```
 
@@ -216,40 +207,38 @@ Action: Jack up a hub
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
 --------------------
 --------------------
-1. ?h - hub: the hub to jack up
-2. ?j - tool: the jack to use for jacking up the hub
+1. ?x - hub: the hub to be jacked up
+2. ?y - tool: the jack tool to be used
+3. ?z - nut: the nut on the hub to be jacked up
 
 Preconditions:
 ```
 (and
-    (robot-holding ?j)
-    (is-jack ?j)
-    (hub-on-ground ?h)
+    (robot-holding ?y)
+    (hub-on-ground ?x)
+    (nut-loosened ?z ?x)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (hub-on-ground ?h))
-    (hub-jacked-up ?h)
+    (not (hub-on-ground ?x))
+    (hub-jacked-up ?x)
 )
 ```
 
 New Predicates:
-1. (is-jack ?j - tool): true if the tool ?j is a jack
-2. (hub-jacked-up ?h - hub): true if the hub ?h is jacked up (not on the ground)
+1. (hub-jacked-up ?x - hub): true if the hub ?x is jacked up
 
 
 ####################
@@ -257,36 +246,30 @@ Action: Jack down a hub
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
-10. (is-jack ?j - tool): true if the tool ?j is a jack
-11. (hub-jacked-up ?h - hub): true if the hub ?h is jacked up (not on the ground)
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
+8. (hub-jacked-up ?x - hub): true if the hub ?x is jacked up
 --------------------
 --------------------
-1. ?h - hub: the hub to jack down
-2. ?j - tool: the jack to use for jacking down the hub
+1. ?x - hub: the hub to jack down
 
 Preconditions:
 ```
 (and
-    (robot-holding ?j)
-    (is-jack ?j)
-    (hub-jacked-up ?h)
+    (hub-jacked-up ?x)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (hub-jacked-up ?h))
-    (hub-on-ground ?h)
+    (not (hub-jacked-up ?x))
+    (hub-on-ground ?x)
 )
 ```
 
@@ -299,45 +282,40 @@ Action: Unfasten a hub
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
-10. (is-jack ?j - tool): true if the tool ?j is a jack
-11. (hub-jacked-up ?h - hub): true if the hub ?h is jacked up (not on the ground)
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
+8. (hub-jacked-up ?x - hub): true if the hub ?x is jacked up
 --------------------
 --------------------
-1. ?h - hub: the hub to unfasten
-2. ?n - nut: the nut on the hub to be removed
-3. ?w - tool: the wrench to be used for unfastening the hub
+1. ?x - nut: the nut to be removed
+2. ?y - hub: the hub to be unfastened
 
 Preconditions:
 ```
 (and
-    (nut-on-hub ?n ?h)
-    (nut-loose ?n ?h)
-    (hub-jacked-up ?h)
-    (robot-holding ?w)
-    (is-wrench ?w)
+    (nut-on-hub ?x ?y)
+    (hub-jacked-up ?y)
+    (not (hub-on-ground ?y))
+    (nut-loosened ?x ?y)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (nut-on-hub ?n ?h))
-    (robot-holding ?n)
-    (hub-unfastened ?h)
+    (not (nut-on-hub ?x ?y))
+    (robot-holding ?x)
+    (hub-unfastened ?y)
 )
 ```
 
 New Predicates:
-1. (hub-unfastened ?h - hub): true if the hub ?h is unfastened
+1. (hub-unfastened ?x - hub): true if the hub ?x is unfastened
 
 
 ####################
@@ -345,37 +323,34 @@ Action: Fasten a hub
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
-10. (is-jack ?j - tool): true if the tool ?j is a jack
-11. (hub-jacked-up ?h - hub): true if the hub ?h is jacked up (not on the ground)
-12. (hub-unfastened ?h - hub): true if the hub ?h is unfastened
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
+8. (hub-jacked-up ?x - hub): true if the hub ?x is jacked up
+9. (hub-unfastened ?x - hub): true if the hub ?x is unfastened
 --------------------
 --------------------
-1. ?h - hub: the hub to fasten
-2. ?n - nut: the nut to put on the hub
+1. ?x - hub: the hub to be fastened
+2. ?y - nut: the nut to be put on the hub
 
 Preconditions:
 ```
 (and
-    (nut-loose ?n ?h)
-    (hub-jacked-up ?h)
-    (hub-unfastened ?h)
+    (hub-jacked-up ?x)
+    (robot-holding ?y)
+    (hub-unfastened ?x)
 )
 ```
 
 Effects:
 ```
 (and
-    (nut-on-hub ?n ?h)
-    (not (hub-unfastened ?h))
+    (nut-on-hub ?y ?x)
+    (not (robot-holding ?y))
 )
 ```
 
@@ -388,42 +363,39 @@ Action: Remove wheel from hub
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
-10. (is-jack ?j - tool): true if the tool ?j is a jack
-11. (hub-jacked-up ?h - hub): true if the hub ?h is jacked up (not on the ground)
-12. (hub-unfastened ?h - hub): true if the hub ?h is unfastened
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
+8. (hub-jacked-up ?x - hub): true if the hub ?x is jacked up
+9. (hub-unfastened ?x - hub): true if the hub ?x is unfastened
 --------------------
 --------------------
-1. ?w - wheel: the wheel to be removed
-2. ?h - hub: the hub from which the wheel is to be removed
+1. ?x - wheel: the wheel to be removed
+2. ?y - hub: the hub from which the wheel is to be removed
 
 Preconditions:
 ```
 (and
-    (hub-jacked-up ?h)
-    (hub-unfastened ?h)
-    (wheel-on-hub ?w ?h)
+    (hub-jacked-up ?y)
+    (hub-unfastened ?y)
+    (wheel-on-hub ?x ?y)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (wheel-on-hub ?w ?h))
-    (robot-holding ?w)
+    (not (wheel-on-hub ?x ?y))
+    (robot-holding ?x)
 )
 ```
 
 New Predicates:
-1. (wheel-on-hub ?w - wheel ?h - hub): true if the wheel ?w is on the hub ?h
+1. (wheel-on-hub ?x - wheel ?y - hub): true if the wheel ?x is on the hub ?y
 
 
 ####################
@@ -431,38 +403,35 @@ Action: Put wheel on hub
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
-10. (is-jack ?j - tool): true if the tool ?j is a jack
-11. (hub-jacked-up ?h - hub): true if the hub ?h is jacked up (not on the ground)
-12. (hub-unfastened ?h - hub): true if the hub ?h is unfastened
-13. (wheel-on-hub ?w - wheel ?h - hub): true if the wheel ?w is on the hub ?h
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
+8. (hub-jacked-up ?x - hub): true if the hub ?x is jacked up
+9. (hub-unfastened ?x - hub): true if the hub ?x is unfastened
+10. (wheel-on-hub ?x - wheel ?y - hub): true if the wheel ?x is on the hub ?y
 --------------------
 --------------------
-1. ?w - wheel: the wheel to put on the hub
-2. ?h - hub: the hub to put the wheel on
+1. ?x - wheel: the wheel to put on the hub
+2. ?y - hub: the hub to put the wheel on
 
 Preconditions:
 ```
 (and
-    (robot-holding ?w)
-    (hub-unfastened ?h)
-    (hub-jacked-up ?h)
+    (robot-holding ?x)
+    (hub-unfastened ?y)
+    (hub-jacked-up ?y)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (robot-holding ?w))
-    (wheel-on-hub ?w ?h)
+    (not (robot-holding ?x))
+    (wheel-on-hub ?x ?y)
 )
 ```
 
@@ -475,68 +444,52 @@ Action: Inflate wheel
 ####################
 --------------------
 You can create and define new predicates, but you may also reuse the following predicates:
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
-10. (is-jack ?j - tool): true if the tool ?j is a jack
-11. (hub-jacked-up ?h - hub): true if the hub ?h is jacked up (not on the ground)
-12. (hub-unfastened ?h - hub): true if the hub ?h is unfastened
-13. (wheel-on-hub ?w - wheel ?h - hub): true if the wheel ?w is on the hub ?h
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
+8. (hub-jacked-up ?x - hub): true if the hub ?x is jacked up
+9. (hub-unfastened ?x - hub): true if the hub ?x is unfastened
+10. (wheel-on-hub ?x - wheel ?y - hub): true if the wheel ?x is on the hub ?y
 --------------------
 --------------------
-1. ?w - wheel: the wheel to inflate
-2. ?p - tool: the pump to inflate the wheel
+1. ?x - wheel: the wheel to inflate
 
 Preconditions:
 ```
 (and
-    (robot-holding ?p)
-    (is-pump ?p)
-    (robot-holding ?w)
-    (is-wheel ?w)
-    (wheel-intact ?w)
+    (robot-holding ?x)
+    (wheel-intact ?x)
 )
 ```
 
 Effects:
 ```
 (and
-    (not (wheel-deflated ?w))
-    (wheel-inflated ?w)
+    (not (robot-holding ?x))
+    (wheel-inflated ?x)
 )
 ```
 
 New Predicates:
-1. (is-pump ?p - tool): true if the tool ?p is a pump
-2. (is-wheel ?w - wheel): true if the object ?w is a wheel
-3. (wheel-intact ?w - wheel): true if the wheel ?w is intact
-4. (wheel-deflated ?w - wheel): true if the wheel ?w is deflated
-5. (wheel-inflated ?w - wheel): true if the wheel ?w is inflated
+1. (wheel-intact ?x - wheel): true if the wheel ?x is intact
+2. (wheel-inflated ?x - wheel): true if the wheel ?x is inflated
 
 --------------------
 Extracted predicates:
 
-1. (container-closed ?c - container): true if the container ?c is closed
-2. (container-open ?c - container): true if the container ?c is open
-3. (object-in-container ?x - small_object ?c - container): true if the object ?x is inside the container ?c
-4. (robot-holding ?x - small_object): true if the robot is holding the object ?x
-5. (nut-on-hub ?n - nut ?h - hub): true if the nut ?n is on the hub ?h
-6. (hub-on-ground ?h - hub): true if the hub ?h is on the ground (not jacked-up)
-7. (nut-tight ?n - nut ?h - hub): true if the nut ?n is tight on the hub ?h
-8. (nut-loose ?n - nut ?h - hub): true if the nut ?n is loose on the hub ?h
-9. (is-wrench ?w - tool): true if the tool ?w is a wrench
-10. (is-jack ?j - tool): true if the tool ?j is a jack
-11. (hub-jacked-up ?h - hub): true if the hub ?h is jacked up (not on the ground)
-12. (hub-unfastened ?h - hub): true if the hub ?h is unfastened
-13. (wheel-on-hub ?w - wheel ?h - hub): true if the wheel ?w is on the hub ?h
-14. (is-pump ?p - tool): true if the tool ?p is a pump
-15. (is-wheel ?w - wheel): true if the object ?w is a wheel
-16. (wheel-intact ?w - wheel): true if the wheel ?w is intact
-17. (wheel-deflated ?w - wheel): true if the wheel ?w is deflated
-18. (wheel-inflated ?w - wheel): true if the wheel ?w is inflated
+1. (container-closed ?x - container): true if the container ?x is closed
+2. (container-open ?x - container): true if the container ?x is open
+3. (object-in-container ?x - small_object ?y - container): true if the small object ?x is in the container ?y
+4. (robot-holding ?x - small_object): true if the robot is holding the small object ?x
+5. (nut-on-hub ?x - nut ?y - hub): true if the nut ?x is on the hub ?y
+6. (hub-on-ground ?y - hub): true if the hub ?y is on the ground
+7. (nut-loosened ?x - nut ?y - hub): true if the nut ?x on the hub ?y is loosened
+8. (hub-jacked-up ?x - hub): true if the hub ?x is jacked up
+9. (hub-unfastened ?x - hub): true if the hub ?x is unfastened
+10. (wheel-on-hub ?x - wheel ?y - hub): true if the wheel ?x is on the hub ?y
+11. (wheel-intact ?x - wheel): true if the wheel ?x is intact
+12. (wheel-inflated ?x - wheel): true if the wheel ?x is inflated

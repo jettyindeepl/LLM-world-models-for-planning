@@ -1,0 +1,414 @@
+
+
+####################
+Action: Create a text survey form
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+No predicate has been defined yet
+--------------------
+--------------------
+Parameters:
+1. ?doc - prereg_doc: the pre-registration document from which the survey form will be created
+
+Preconditions:
+```
+(and
+    (pre-registration-document ?doc)
+    (document-parsed ?doc)
+)
+```
+
+Effects:
+```
+(and
+    (survey-form-created ?doc)
+    (not (document-parsed ?doc))
+)
+```
+
+New Predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+
+
+####################
+Action: Create a block
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+--------------------
+--------------------
+Parameters:
+1. ?doc - prereg_doc: the pre-registration document from which the survey form is being created
+2. ?block - block: the block to be created in the survey form
+
+Preconditions:
+```
+(and
+    (pre-registration-document ?doc)
+    (document-parsed ?doc)
+    (survey-form-created ?doc)
+)
+```
+
+Effects:
+```
+(and
+    (block-created ?block)
+    (block-associated-with-survey ?block ?doc)
+)
+```
+
+New Predicates:
+1. (block-created ?block - block): true if the block ?block has been created
+2. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+
+
+####################
+Action: Extract survey title
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+--------------------
+--------------------
+Parameters:
+1. ?doc - prereg_doc: the pre-registration document from which the survey title is to be extracted
+
+Preconditions:
+```
+(and
+    (pre-registration-document ?doc)
+    (document-parsed ?doc)
+)
+```
+
+Effects:
+```
+(and
+    (survey-title-extracted ?doc)
+)
+```
+
+New Predicates:
+1. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+
+
+####################
+Action: Extract introduction
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+--------------------
+--------------------
+Parameters:
+1. ?doc - preregistration: the pre-registration document from which the introduction is to be extracted
+2. ?intro - block: the block representing the introduction of the survey
+
+Preconditions:
+```
+(and
+    (pre-registration-document ?doc)
+    (document-parsed ?doc)
+    (survey-title-extracted ?doc)
+)
+```
+
+Effects:
+```
+(and
+    (block-created ?intro)
+    (block-associated-with-survey ?intro ?doc)
+    (survey-introduction-extracted ?doc)
+)
+```
+
+New Predicates:
+1. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+
+
+####################
+Action: Count required number of blocks
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+--------------------
+--------------------
+Parameters:
+1. ?doc - preregistration: the pre-registration document to be used
+2. ?num_blocks - number: the variable to store the number of required blocks
+
+Preconditions:
+```
+(and
+    (pre-registration-document ?doc)
+    (document-parsed ?doc)
+)
+```
+
+Effects:
+```
+(and
+    (blocks-counted ?doc ?num_blocks)
+)
+```
+
+New Predicates:
+1. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks
+
+
+####################
+Action: Extract a question
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks
+--------------------
+--------------------
+Parameters:
+1. ?doc - prereg_doc: the pre-registration document from which the survey form is being created
+2. ?block - block: the current block in the survey form
+3. ?question - question: the next question to be extracted
+
+Preconditions:
+```
+(and
+    (survey-form-created ?doc)
+    (block-created ?block)
+    (block-associated-with-survey ?block ?doc)
+)
+```
+
+Effects:
+```
+(and
+    (question-extracted ?question ?block)
+    (not (question-pending ?block))
+)
+```
+
+New Predicates:
+1. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block
+2. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block
+
+
+####################
+Action: Insert survey title
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks
+9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block
+10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block
+--------------------
+--------------------
+Parameters:
+1. ?doc - preregistration: the pre-registration document
+2. ?block - block: the block created for the survey title
+
+Preconditions:
+```
+(and
+    (block-created ?block)
+    (survey-title-extracted ?doc)
+)
+```
+
+Effects:
+```
+(and
+    (not (survey-title-extracted ?doc))
+    (block-associated-with-survey ?block ?doc)
+    (survey-form-created ?doc)
+)
+```
+
+New Predicates:
+No newly defined predicate
+
+
+####################
+Action: Insert survey introduction
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks
+9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block
+10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block
+--------------------
+--------------------
+Parameters:
+1. ?doc - preregistration_document: the pre-registration document
+2. ?block - block: the block created for inserting the introduction
+
+Preconditions:
+```
+(and
+    (survey-title-extracted ?doc)
+    (survey-introduction-extracted ?doc)
+    (block-created ?block)
+    (block-associated-with-survey ?block ?doc)
+)
+```
+
+Effects:
+```
+(and
+    (not (survey-introduction-extracted ?doc))
+    (introduction-inserted ?block)
+)
+```
+
+New Predicates:
+1. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block
+
+
+####################
+Action: Insert a question
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks
+9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block
+10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block
+11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block
+--------------------
+--------------------
+Parameters:
+1. ?q - survey_question: the question to be inserted
+2. ?block - block: the block where the question will be inserted
+3. ?doc - prereg_doc: the pre-registration document from which the survey is being created
+
+Preconditions:
+```
+(and
+    (survey-introduction-extracted ?doc)
+    (introduction-inserted ?block)
+    (block-created ?block)
+    (block-associated-with-survey ?block ?doc)
+    (question-extracted ?q ?block)
+)
+```
+
+Effects:
+```
+(and
+    (not (question-pending ?block))
+    (question-inserted ?q ?block)
+)
+```
+
+New Predicates:
+1. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block
+
+
+####################
+Action: Insert a conclusion
+####################
+--------------------
+You can create and define new predicates, but you may also reuse the following predicates:
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks
+9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block
+10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block
+11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block
+12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block
+--------------------
+--------------------
+Parameters:
+1. ?doc - preregistration: the pre-registration document
+2. ?block - block: the block to insert the conclusion into
+
+Preconditions:
+```
+(and
+    (document-parsed ?doc)
+    (survey-form-created ?doc)
+    (block-created ?block)
+    (block-associated-with-survey ?block ?doc)
+    (not (question-pending ?block))
+)
+```
+
+Effects:
+```
+(and
+    (conclusion-inserted ?block)
+)
+```
+
+New Predicates:
+1. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block
+
+--------------------
+Extracted predicates:
+
+1. (pre-registration-document ?doc - prereg_doc): true if ?doc is a pre-registration document
+2. (document-parsed ?doc - prereg_doc): true if the pre-registration document ?doc has been parsed
+3. (survey-form-created ?doc - prereg_doc): true if a survey form has been created from the pre-registration document ?doc
+4. (block-created ?block - block): true if the block ?block has been created
+5. (block-associated-with-survey ?block - block ?doc - prereg_doc): true if the block ?block is associated with the survey form created from the pre-registration document ?doc
+6. (survey-title-extracted ?doc - prereg_doc): true if the survey title has been extracted from the pre-registration document ?doc
+7. (survey-introduction-extracted ?doc - preregistration): true if the survey introduction has been extracted from the pre-registration document ?doc
+8. (blocks-counted ?doc - preregistration ?num_blocks - number): true if the number of required blocks for the survey form has been counted and stored in ?num_blocks
+9. (question-extracted ?question - question ?block - block): true if the question ?question has been extracted from the block ?block
+10. (question-pending ?block - block): true if there are pending questions to be extracted from the block ?block
+11. (introduction-inserted ?block - block): true if the survey introduction has been inserted into the block ?block
+12. (question-inserted ?q - survey_question ?block - block): true if the question ?q has been inserted into the block ?block
+13. (conclusion-inserted ?block - block): true if the conclusion has been inserted into the block ?block

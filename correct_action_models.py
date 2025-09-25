@@ -102,12 +102,12 @@ def main():
     actions = None  # None means all actions
     skip_actions = None
     prompt_version = 'model_blocksworld'
-    domain = 'tyreworld'
-    engine = 'gpt-4'  # 'gpt-4', 'text-davinci-003', 'gpt-3.5-turbo'
+    domain = 'surveybuilder'
+    engine = 'gpt-4o'  # 'gpt-4', 'text-davinci-003', 'gpt-3.5-turbo'
     end_when_error = False
     unsupported_keywords = ['forall', 'when', 'exists', 'implies']
-    max_feedback = 8 if 'gpt-4' in engine else 3  # more feedback doesn't help with other models like gpt-3.5-turbo
-    shorten_messages = False if 'gpt-4' in engine else True
+    max_feedback = 8 if 'gpt-4o' in engine else 3  # more feedback doesn't help with other models like gpt-3.5-turbo
+    shorten_messages = False if 'gpt-4o' in engine else True
     result_log_dir = f'results/{domain}/{prompt_version}/corrected'
     os.makedirs(result_log_dir, exist_ok=True)
 
@@ -134,9 +134,9 @@ def main():
         obj_hierarchy_info = json.load(f)['hierarchy']
 
     # only GPT-4 is able to revise PDDL models with feedback message
-    syntax_validator = PDDL_Syntax_Validator(obj_hierarchy_info, unsupported_keywords=unsupported_keywords) if 'gpt-4' in engine else None
-    pddl_translator = PDDL_Translator(domain, engine='gpt-4')
-    act_desc_generator = Action_Description_Generator(domain, engine='gpt-3.5-turbo')
+    syntax_validator = PDDL_Syntax_Validator(obj_hierarchy_info, unsupported_keywords=unsupported_keywords) if 'gpt-4o' in engine else None
+    pddl_translator = PDDL_Translator(domain, engine='gpt-4o')
+    act_desc_generator = Action_Description_Generator(domain, engine='gpt-4o')
 
     # init LLM
     if 'text-' in engine:
